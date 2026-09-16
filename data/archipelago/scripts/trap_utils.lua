@@ -56,6 +56,9 @@ local traplink_aliases_recv = {
 	["PIXELATE TRAP"] = { "AP_144P" },
 	["PIXELLATION TRAP"] = { "AP_144P" },
 	["144P TRAP"] = { "AP_144P" },
+	["CRT TRAP"] = { "AP_144P" },
+	["PSP TRAP"] = { "AP_144P" },
+	["VINTAGE TRAP"] = { "AP_144P" },
 	["FLIP VERTICAL TRAP"] = { "AP_FLIP_VER" },
 	["SCREEN FLIP TRAP"] = { "AP_FLIP_HOR" },
 	["FLIP HORIZONTAL TRAP"] = { "AP_FLIP_HOR" },
@@ -92,6 +95,7 @@ local traplink_aliases_recv = {
 	["BUBBLE TRAP"] = { "AP_STUN" },
 	["SLEEP TRAP"] = { "AP_STUN" },
 	["SLEEPTOAD"] = { "AP_STUN" },
+	["WAILNARD"] = { "AP_STUN" },
 	["FAST TRAP"] = { "AP_BECOME_SPEED" },
 	["ENCHANTMENT TRAP"] = { "AP_BECOME_SPEED" },
 	["GADGET SHUFFLE TRAP"] = { "AP_SPELL_SHUFFLE" },
@@ -124,6 +128,7 @@ local traplink_aliases_recv = {
 	["LITERATURE TRAP"] = { "AP_LITERATURE" },
 	["SPAM TRAP"] = { "AP_LITERATURE" },
 	["E. GADD RAMBLINGS"] = { "AP_LITERATURE" },
+	["Pikmin Trap"] = { "AP_LITERATURE" },
 	["SVC EFFECT"] = { "AP_RANDOM_STATUS" },
 	["EXPLOSION TRAP"] = { "AP_EXPLOSION" },
 	["EGG TRAP"] = { "AP_WORM_EGG" },
@@ -145,6 +150,7 @@ local traplink_aliases_recv = {
 	["CAMERA TRAP"] = { "AP_CAMERA_ROTATE", "AP_FLIP_VER", "AP_FLIP_HOR", "AP_ZOOM_IN", "AP_ZOOM_OUT" },
 	["SYNTAX JUMPSCARE TRAP"] = { "CONGATWITCH_JUMPSCARE" },
 	["HIDDEN TRAP"] = { "INVISIBLE_ENEMY" },
+	["MODIFIED BLOONS TRAP"] = { "SPAWN_PERK_ENEMY" },
 }
 
 local traplink_aliases_send = {
@@ -242,6 +248,7 @@ local traplink_aliases_send = {
 	SPEEDY_ENEMIES = "Speed Up Trap",
 	TWITCH_EXTENDED_RANDOM_DOWSE = "Random Status Trap",
 	INVISIBLE_ENEMY = "Hidden Trap",
+	SPAWN_PERK_ENEMY = "Modified Bloons Trap",
 }
 
 local ap_streaming_initialized = false
