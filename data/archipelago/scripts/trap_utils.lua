@@ -88,6 +88,7 @@ local traplink_aliases_recv = {
 	["CHAMELEOS SPIT"] = "AP_DOUBLE_DAMAGE",
 	["CAMERA ROTATE TRAP"] = "AP_CAMERA_ROTATE",
 	["AAA TRAP"] = "AP_SHEEP_SFX",
+	["YAP TRAP"] = "AP_SHEEP_SFX",
 	["BUBBLE TRAP"] = "AP_STUN",
 	["SLEEP TRAP"] = "AP_STUN",
 	["SLEEPTOAD"] = "AP_STUN",
@@ -138,6 +139,7 @@ local traplink_aliases_recv = {
 	["PINCERCRAB"] = "AP_BANANA_PEELS",
 	["MATH QUIZ TRAP"] = "CONGATWITCH_POPQUIZ",
 	["PUPPET SPIDER"] = "TWITCHY",
+	["SPEED UP TRAP"] = "SPEEDY_ENEMIES",
 }
 
 local traplink_aliases_send = {
@@ -232,6 +234,7 @@ local traplink_aliases_send = {
 	AP_PEA_SOUP = "Pea Soup Trap",
 	AP_BANANA_PEELS = "Banana Trap",
 	TWITCHY = "Puppet Spider",
+	SPEEDY_ENEMIES = "Speed Up Trap",
 }
 
 local ap_streaming_initialized = false
