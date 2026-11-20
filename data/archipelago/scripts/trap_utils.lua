@@ -156,6 +156,7 @@ local traplink_aliases_recv = {
 	["SYNTAX JUMPSCARE TRAP"] = { "CONGATWITCH_JUMPSCARE" },
 	["HIDDEN TRAP"] = { "INVISIBLE_ENEMY" },
 	["MODIFIED BLOONS TRAP"] = { "SPAWN_PERK_ENEMY" },
+	["BANNER TRAP"] = { "SPAWN_PERK_ENEMY" },
 }
 
 local traplink_aliases_send = {
@@ -253,7 +254,7 @@ local traplink_aliases_send = {
 	SPEEDY_ENEMIES = "Speed Up Trap",
 	TWITCH_EXTENDED_RANDOM_DOWSE = "Random Status Trap",
 	INVISIBLE_ENEMY = "Hidden Trap",
-	SPAWN_PERK_ENEMY = "Modified Bloons Trap",
+	SPAWN_PERK_ENEMY = "Banner Trap",
 }
 
 local ap_streaming_initialized = false

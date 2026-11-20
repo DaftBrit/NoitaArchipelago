@@ -37,8 +37,12 @@ local translations = {
 	["$ap_orb_art_settings_desc"] = { en="Changes the appearance of orbs spawned by the randomizer.\nDoes not affect orbs spawned by the game itself." },
 	["$ap_death_link_settings_name"] = { en="Allow Death Link" },
 	["$ap_death_link_settings_desc"] = { en="Off = Death Link is always off.\nOn = Death Link is always on.\nTraps = When receiving a Death Link, trigger a random\ntrap instead. Death Links are still sent." },
+	["$ap_death_link_traps_settings_name"] = { en="Death Link Trap Severity" },
+	["$ap_death_link_traps_settings_desc"] = { en="The severity of traps when Death Link is set to Traps,\notherwise this setting has no effect." },
 	["$ap_trap_link_settings_name"] = { en="Trap Link" },
 	["$ap_trap_link_settings_desc"] = { en="When any client with Trap Link on receives a trap,\nall clients with Trap Link receive the same trap." },
+	["$ap_trap_link_traps_settings_name"] = { en="Trap Link Trap Severity" },
+	["$ap_trap_link_traps_settings_desc"] = { en="" },
 	["$ap_damage_link_settings_name"] = { en="Damage Link" },
 	["$ap_damage_link_settings_desc"] = { en="When any client with Damage Link receives damage,\nall clients with Damage Link receive damage." },
 	["$ap_knockback_link_settings_name"] = { en="Knockback Link" },
@@ -61,6 +65,9 @@ local translations = {
 	["$ap_kills_in_fog_settings_desc"] = { en = "Unexplainable deaths in fogged areas count as kills." },
 	["$ap_option_traps"] = { en = "Traps" },
 	["$ap_option_yaml"] = { en = "YAML (Room Settings)" },
+	["$ap_option_traps_any"] = { en = "Any" },
+	["$ap_option_traps_no_deadly"] = { en = "No Deadly Traps" },
+	["$ap_option_traps_only_deadly"] = { en = "Only Deadly Traps" },
 }
 
 local lang_id = "en"
@@ -158,6 +165,16 @@ local DeathLinkOpts = {
 }
 local function APDeathLinkOption(mod_id, gui, in_main_menu, im_id, setting)
 	APRoomOption(gui, in_main_menu, "DEATH_LINK", T("$ap_death_link_settings_name"), T("$ap_death_link_settings_desc"), DeathLinkOpts)
+end
+
+local TrapSeverityOpts = {
+	{ "yaml", T("$ap_option_yaml") },
+	{ "no_deadly", T("$ap_option_traps_no_deadly") },
+	{ "only_deadly", T("$ap_option_traps_only_deadly") },
+	{ "any", T("$ap_option_traps_any") },
+}
+local function APDeathLinkTrapOption(mod_id, gui, in_main_menu, im_id, setting)
+	APRoomOption(gui, in_main_menu, "DEATH_LINK_TRAPS", T("$ap_death_link_traps_settings_name"), T("$ap_death_link_traps_settings_desc"), TrapSeverityOpts)
 end
 
 local TrapLinkOpts = {
@@ -264,6 +281,9 @@ local mod_settings =
 		settings = {
 			{
 				ui_fn = APDeathLinkOption,
+			},
+			{
+				ui_fn = APDeathLinkTrapOption,
 			},
 			{
 				ui_fn = APTrapLinkOption,

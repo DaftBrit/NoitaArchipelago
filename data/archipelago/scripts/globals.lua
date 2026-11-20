@@ -29,10 +29,7 @@ local Globals = {
 	HiddenHints = GlobalComplex("AP_HIDDEN_HINTS"),
 	LastDamageCauses = GlobalComplex("AP_LAST_DAMAGE_CAUSE"), --- @type GlobalComplex
 
-	DeathLinkSetting = GlobalOption("AP_DEATHLINK"), --- @type GlobalOption
-	TrapLinkSetting = GlobalOption("AP_TRAPLINK"), --- @type GlobalOption
-	DamageLinkSetting = GlobalOption("AP_DAMAGELINK"), --- @type GlobalOption
-	KnockbackLinkSetting = GlobalOption("AP_KNOCKBACKLINK"), --- @type GlobalOption
+	DeathLinkTrapsSetting = GlobalOption("DEATH_LINK_TRAPS"), --- @type GlobalOption
 }
 
 return Globals
