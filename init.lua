@@ -142,7 +142,7 @@ end
 local function CheckVictoryConditionFor(flag, msg)
 	if GameHasFlagRun(flag) then
 		Log.Info(msg)
-		ap:StatusUpdate(APClient.ClientStatus.GOAL)
+		ap:StatusUpdate(APLIB.ClientStatus.GOAL)
 		GameRemoveFlagRun(flag)
 	end
 end
