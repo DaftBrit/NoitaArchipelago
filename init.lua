@@ -1022,6 +1022,7 @@ end
 -- https://noita.wiki.gg/wiki/Modding:_Lua_API#OnPlayerDied
 function OnPlayerDied(player)
 	if game_is_paused then return end
+	DamageLink:CheckDamageLinkQueue()
 	DeathLink:OnPlayerDied()
 end
 
