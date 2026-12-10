@@ -22,7 +22,7 @@ end
 
 if os ~= nil then
 	---@param dirname string
-	---@return boolean?
+	---@return boolean
 	local function dir_exists(dirname)
 		-- Universal way of checking whether a file or directory exists
 		local ok, err = os.rename(dirname, dirname)
@@ -31,20 +31,21 @@ if os ~= nil then
 					-- Permission denied, but it exists
 					return true
 			end
-			error(err)
 		end
-		return ok
+		return ok or false
 	end
 
 	---@param dirname string
+	---@return bool success
 	function os.create_dir(dirname)
 		-- Prevent console window from appearing if it already exists
-		if dir_exists(dirname) then return end
+		if dir_exists(dirname) then return true end
 
 		local code = os.execute("mkdir " .. dirname)
-		if code ~= 0 then
-			error("Failed to create cache directory '" .. dirname .. "'. Error code: " .. tostring(code))
+		if code ~= 0 or not dir_exists(dirname) then
+			return false
 		end
+		return true
 	end
 end
 

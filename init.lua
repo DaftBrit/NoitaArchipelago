@@ -355,7 +355,7 @@ end
 
 local function ForceDisconnect(msg)
 	forced_disconnect = true
-	ConnectionError(msg .. "\nPlease update the settings and restart the game.")
+	ConnectionError(msg .. "\nPlease reconfigure and restart the game.")
 end
 
 
@@ -968,7 +968,7 @@ end
 function OnWorldPostUpdate()
 	UpdateUI()
 
-	if is_player_spawned and not forced_disconnect then
+	if ap ~= nil and is_player_spawned and not forced_disconnect then
 		ap:poll()
 		CheckGlobalsAndFlags()
 		UpdatePlayerPoptrackerPosition()
@@ -1036,7 +1036,12 @@ function OnModInit()
 	end
 
 	GameRemoveFlagRun("AP_LocationInfo_received")
-	os.create_dir("archipelago_cache")
+
+	if not os.create_dir("archipelago_cache") then
+		Log.Error("Failed to find or create cache directory 'archipelago_cache' in Noita folder")
+		ForceDisconnect("Unable to access archipelago_cache")
+	end
+
 	messages_setting = tostring(ModSettingGet("archipelago.messages") or "all")
 	ConnIcon:create()
 	connect()

@@ -56,6 +56,10 @@ function Cache:restore()
 end
 
 function Cache:write()
+	if not os.create_dir("archipelago_cache") then
+		Log.Error("Failed to find or create cache directory 'archipelago_cache' in Noita folder")
+	end
+
 	local filename = self:get_filename()
 	local f, err = io.open(filename, "w")
 	if f == nil then
